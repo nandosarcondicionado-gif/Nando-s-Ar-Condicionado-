@@ -39,7 +39,7 @@ export default function MasterClimaProV10() {
   const [activeModule, setActiveModule] = useState<'CLIENTES' | 'ESTOQUE' | 'ORCAMENTOS' | 'OS' | 'AGENDA' | 'FINANCEIRO' | 'MENSALIDADES' | 'EQUIPE' | 'ASSISTENTE'>('OS')
 
   // Estado Inicial com persistência no LocalStorage para NUNCA perder dados ao sair
-  const [equipe, setEquipe] = useState(() => {
+  const [equipe, setEquipe] = useState<any[]>(() => {
     if (typeof window !== 'undefined') {
       const salvo = localStorage.getItem('nando_equipe')
       if (salvo) return JSON.parse(salvo)
