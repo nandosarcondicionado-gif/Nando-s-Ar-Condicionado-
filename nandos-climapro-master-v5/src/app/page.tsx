@@ -86,7 +86,7 @@ export default function MasterClimaProV10() {
     ]
   })
 
-  const [mensalidades, setMensalidades] = useState(() => {
+  const [mensalidades, setMensalidades] = useState<any[]>(() => {
     if (typeof window !== 'undefined') {
       const salvo = localStorage.getItem('nando_mensalidades')
       if (salvo) return JSON.parse(salvo)
@@ -132,7 +132,7 @@ export default function MasterClimaProV10() {
     ]
   })
 
-  const [ordensServico, setOrdensServico] = useState(() => {
+  const [ordensServico, setOrdensServico] = useState<any[]>(() => {
     if (typeof window !== 'undefined') {
       const salvo = localStorage.getItem('nando_os')
       if (salvo) return JSON.parse(salvo)
