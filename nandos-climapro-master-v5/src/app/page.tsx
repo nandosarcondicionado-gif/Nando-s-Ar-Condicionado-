@@ -409,7 +409,7 @@ useEffect(() => {
       horaAgendamento: ''
     }
 
-    setOrdensServico(prev => [...prev, novaOS])
+            setOrdensServico(prev => [...prev, novaOS])
 
     setOrcamentos(prev =>
       prev.map(o =>
@@ -417,22 +417,9 @@ useEffect(() => {
           ? { ...o, status: 'Aprovado & Convertido 🚀' }
           : o
       )
-                  }
-    const novaOS = {
-      id: `OS-2026-0${90 + ordensServico.length}`,
-      cliente: orc.cliente,
-      telefone: '(14) 99168-9815',
-      endereco: 'Endereço cadastrado',
-      equipamento: orc.equipamento,
-      servico: orc.servicoDescricao,
-      valorServico: orc.maoDeObra,
-      pecasUtilizadas: orc.itensOrcamento,
-      valorTotal: orc.total,
-      status: 'Em Andamento',
-      dataAgendamento: new Date().toISOString().split('T')[0]
-    }
-    setOrdensServico([...ordensServico, novaOS])
-    alert('Orçamento aprovado, convertido em OS e estoque baixado!')
+    )
+
+    alert('Orçamento aprovado! OS criada. Agora falta agendar o serviço.')
   }
 
   // OS
