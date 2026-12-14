@@ -111,7 +111,7 @@ export default function MasterClimaProV10() {
     ]
   })
 
-  const [orcamentos, setOrcamentos] = useState(() => {
+  const [orcamentos, setOrcamentos] = useState<any[]>(() => {
     if (typeof window !== 'undefined') {
       const salvo = localStorage.getItem('nando_orcamentos')
       if (salvo) return JSON.parse(salvo)
