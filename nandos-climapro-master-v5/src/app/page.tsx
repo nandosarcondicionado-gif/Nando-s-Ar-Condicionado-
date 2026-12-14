@@ -845,6 +845,61 @@ const agendarOS = (osId: string) => {
                     </div>
                   </div>
 
+                  {isAdmOrGerente && !String(os.status).includes('Concluído') && !String(os.status).includes('Cancelado') && (
+                    <div className="bg-blue-50 border border-blue-200 rounded-xl p-4 space-y-3">
+                      <h4 className="font-bold text-navy">Agendar ou alterar atendimento</h4>
+
+                      {os.dataAgendamento && (
+                        <p className="text-xs text-slate-600">
+                          Agendamento atual: {os.dataAgendamento} às {os.horaAgendamento || 'Horário não informado'}
+                        </p>
+                      )}
+
+                      <div>
+                        <label className="block text-xs font-bold mb-1">Data do atendimento</label>
+                        <input
+                          type="date"
+                          value={agendaEdicao[os.id]?.data || os.dataAgendamento || ''}
+                          onChange={e => setAgendaEdicao(prev => ({
+                            ...prev,
+                            [os.id]: { data: e.target.value, hora: '' }
+                          }))}
+                          className="w-full p-3 border rounded-xl bg-white"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-xs font-bold mb-1">Horários disponíveis</label>
+                        <select
+                          value={agendaEdicao[os.id]?.hora || ''}
+                          onChange={e => setAgendaEdicao(prev => ({
+                            ...prev,
+                            [os.id]: {
+                              data: prev[os.id]?.data || os.dataAgendamento || '',
+                              hora: e.target.value
+                            }
+                          }))}
+                          className="w-full p-3 border rounded-xl bg-white"
+                        >
+                          <option value="">Escolha um horário</option>
+                          {obterHorariosDisponiveis(
+                            agendaEdicao[os.id]?.data || os.dataAgendamento || '',
+                            os.id
+                          ).map((hora: string) => (
+                            <option key={hora} value={hora}>{hora}</option>
+                          ))}
+                        </select>
+                      </div>
+
+                      <button
+                        onClick={() => agendarOS(os.id)}
+                        className="w-full bg-navy text-white font-bold py-3 rounded-xl"
+                      >
+                        Confirmar Agendamento
+                      </button>
+                    </div>
+                  )}
+
                   <div className="pt-2 flex flex-wrap gap-2">
                     <button onClick={() => setOsParaPdf(os)} className="bg-navy hover:bg-navy-dark text-turquoise font-bold py-2.5 px-3 rounded-xl text-xs flex items-center justify-center space-x-1.5 flex-1 shadow cursor-pointer">
                       <Printer className="w-4 h-4" />
