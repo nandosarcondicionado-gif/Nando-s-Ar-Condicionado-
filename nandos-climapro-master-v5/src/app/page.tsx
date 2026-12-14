@@ -548,9 +548,20 @@ const agendarOS = (osId: string) => {
   }
 
     // OS
+  
   const salvarEdicaoOS = (e: React.FormEvent) => {
     e.preventDefault()
     if (!osEditando) return
+
+    const servicos = (osEditando.servicos || []).map((s: any) => ({
+      descricao: s.descricao || '',
+      valor: Number(s.valor) || 0
+    }))
+
+    const valorServico = servicos.reduce(
+      (total: number, s: any) => total + s.valor,
+      0
+    )
 
     const pecas = osEditando.pecasUtilizadas || []
     const totalPecas = pecas.reduce(
@@ -560,8 +571,10 @@ const agendarOS = (osId: string) => {
 
     const osAtualizada = {
       ...osEditando,
-      valorServico: Number(osEditando.valorServico) || 0,
-      valorTotal: (Number(osEditando.valorServico) || 0) + totalPecas
+      servicos,
+      servico: servicos.map((s: any) => s.descricao).join(', '),
+      valorServico,
+      valorTotal: valorServico + totalPecas
     }
 
     setOrdensServico(prev =>
@@ -571,6 +584,7 @@ const agendarOS = (osId: string) => {
     setOsEditando(null)
     alert('Ordem de Serviço atualizada com sucesso!')
   }
+
   const adicionarPecaNaOS = (osId: string) => {
     const pecaObj = estoque.find(p => p.id === Number(pecaSelecionadaId))
     if (!pecaObj) return
