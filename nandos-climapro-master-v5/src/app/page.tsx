@@ -53,7 +53,7 @@ export default function MasterClimaProV10() {
     ]
   })
 
-  const [estoque, setEstoque] = useState(() => {
+  const [estoque, setEstoque] = useState<any[]>(() => {
     if (typeof window !== 'undefined') {
       const salvo = localStorage.getItem('nando_estoque')
       if (salvo) return JSON.parse(salvo)
