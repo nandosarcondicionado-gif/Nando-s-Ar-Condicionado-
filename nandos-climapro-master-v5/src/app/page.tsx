@@ -417,13 +417,7 @@ useEffect(() => {
           ? { ...o, status: 'Aprovado & Convertido 🚀' }
           : o
       )
-    )
-
-    alert('Orçamento aprovado! OS criada. Agora falta agendar o serviço.')
-  }
-
-    }
-
+                  }
     const novaOS = {
       id: `OS-2026-0${90 + ordensServico.length}`,
       cliente: orc.cliente,
