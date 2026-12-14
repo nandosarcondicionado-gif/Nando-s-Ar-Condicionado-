@@ -231,7 +231,10 @@ export default function MasterClimaProV10() {
 useEffect(() => {
   localStorage.setItem('nando_config_agenda', JSON.stringify(configAgenda))
 }, [configAgenda])
-    
+    useEffect(() => {
+  localStorage.setItem('nando_os', JSON.stringify(ordensServico))
+}, [ordensServico])
+  
   // Assistente Técnico IA
   const [buscaErro, setBuscaErro] = useState('')
   const baseConhecimentoGeral = [
