@@ -424,8 +424,6 @@ useEffect(() => {
 
     }
 
-    setOrcamentos(orcamentos.map(o => o.id === orcId ? { ...o, status: 'Aprovado & Convertido 🚀' } : o))
-    
     const novaOS = {
       id: `OS-2026-0${90 + ordensServico.length}`,
       cliente: orc.cliente,
