@@ -923,8 +923,101 @@ const agendarOS = (osId: string) => {
                       </button>
                     </div>
                   )}
+                  {osEditando?.id === os.id && (
+                    <form onSubmit={salvarEdicaoOS} className="bg-amber-50 border border-amber-200 rounded-xl p-4 space-y-3">
+                      <h4 className="font-bold text-navy text-base">Editar Ordem de Serviço</h4>
 
+                      <div>
+                        <label className="block text-xs font-bold mb-1">Cliente</label>
+                        <input
+                          value={osEditando.cliente || ''}
+                          onChange={e => setOsEditando({ ...osEditando, cliente: e.target.value })}
+                          className="w-full p-3 border rounded-xl bg-white"
+                          required
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-xs font-bold mb-1">Telefone</label>
+                        <input
+                          value={osEditando.telefone || ''}
+                          onChange={e => setOsEditando({ ...osEditando, telefone: e.target.value })}
+                          className="w-full p-3 border rounded-xl bg-white"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-xs font-bold mb-1">Endereço</label>
+                        <input
+                          value={osEditando.endereco || ''}
+                          onChange={e => setOsEditando({ ...osEditando, endereco: e.target.value })}
+                          className="w-full p-3 border rounded-xl bg-white"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-xs font-bold mb-1">Equipamento</label>
+                        <input
+                          value={osEditando.equipamento || ''}
+                          onChange={e => setOsEditando({ ...osEditando, equipamento: e.target.value })}
+                          className="w-full p-3 border rounded-xl bg-white"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-xs font-bold mb-1">Serviços (descreva todos os serviços desta OS)</label>
+                        <textarea
+                          value={osEditando.servico || ''}
+                          onChange={e => setOsEditando({ ...osEditando, servico: e.target.value })}
+                          className="w-full p-3 border rounded-xl bg-white"
+                          rows={3}
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-xs font-bold mb-1">Valor total da mão de obra (R$)</label>
+                        <input
+                          type="number"
+                          min="0"
+                          step="0.01"
+                          value={osEditando.valorServico ?? 0}
+                          onChange={e => setOsEditando({ ...osEditando, valorServico: Number(e.target.value) })}
+                          className="w-full p-3 border rounded-xl bg-white"
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-xs font-bold mb-1">Observações</label>
+                        <textarea
+                          value={osEditando.observacoes || ''}
+                          onChange={e => setOsEditando({ ...osEditando, observacoes: e.target.value })}
+                          className="w-full p-3 border rounded-xl bg-white"
+                          rows={2}
+                        />
+                      </div>
+
+                      <div className="flex gap-2">
+                        <button type="submit" className="flex-1 bg-emerald-600 text-white font-bold py-3 rounded-xl">
+                          Salvar alterações
+                        </button>
+                        <button type="button" onClick={() => setOsEditando(null)} className="flex-1 bg-slate-200 text-slate-700 font-bold py-3 rounded-xl">
+                          Cancelar
+                        </button>
+                      </div>
+                    </form>
+                  )}
                   <div className="pt-2 flex flex-wrap gap-2">
+                                        {isAdmOrGerente && (
+                      <button
+                        onClick={() => setOsEditando({
+                          ...os,
+                          pecasUtilizadas: os.pecasUtilizadas || []
+                        })}
+                        className="bg-amber-100 text-amber-800 font-bold py-2.5 px-3 rounded-xl text-xs"
+                      >
+                        ✏️ Editar OS
+                      </button>
+                    )}
                     <button onClick={() => setOsParaPdf(os)} className="bg-navy hover:bg-navy-dark text-turquoise font-bold py-2.5 px-3 rounded-xl text-xs flex items-center justify-center space-x-1.5 flex-1 shadow cursor-pointer">
                       <Printer className="w-4 h-4" />
                       <span>Gerar Comprovante / PDF</span>
