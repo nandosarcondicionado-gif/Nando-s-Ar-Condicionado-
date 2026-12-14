@@ -67,7 +67,7 @@ export default function MasterClimaProV10() {
     ]
   })
 
-  const [clientes, setClientes] = useState(() => {
+  const [clientes, setClientes] = useState<any[]>(() => {
     if (typeof window !== 'undefined') {
       const salvo = localStorage.getItem('nando_clientes')
       if (salvo) return JSON.parse(salvo)
