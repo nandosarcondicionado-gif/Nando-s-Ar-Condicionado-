@@ -1034,20 +1034,111 @@ useEffect(() => {
             <div className="border-b pb-4">
               <h2 className="text-2xl font-extrabold text-navy">Módulo 6: Agenda Automática</h2>
             </div>
-            <div className="bg-white rounded-2xl border p-6 space-y-4">
-              {ordensServico.map((item, idx) => (
-                <div key={idx} className="border rounded-xl p-4 bg-slate-50 flex justify-between items-center text-xs">
-                  <div>
-                    <span className="bg-turquoise/20 text-navy font-mono font-bold px-2 py-0.5 rounded">{item.dataAgendamento}</span>
-                    <h4 className="font-bold text-navy text-sm mt-1">{item.cliente}</h4>
-                    <p className="text-slate-600">{item.servico}</p>
-                  </div>
-                  <span className="bg-emerald-100 text-emerald-800 font-bold px-3 py-1 rounded-full">{item.status}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
+            
+{isAdmOrGerente && (
+  <div className="bg-white rounded-2xl border p-5 space-y-5">
+    <h3 className="font-extrabold text-navy text-lg">
+      Configurações de funcionamento
+    </h3>
+
+    <div className="grid grid-cols-2 gap-3">
+      <div>
+        <label className="text-xs font-bold">Limite de serviços por dia</label>
+        <input
+          type="number"
+          min="1"
+          value={configAgenda.limitePorDia}
+          onChange={e => setConfigAgenda({
+            ...configAgenda,
+            limitePorDia: Math.max(1, Number(e.target.value))
+          })}
+          className="w-full border rounded-xl p-3 mt-1"
+        />
+      </div>
+
+      <div>
+        <label className="text-xs font-bold">Duração padrão (minutos)</label>
+        <input
+          type="number"
+          min="30"
+          value={configAgenda.duracaoPadrao}
+          onChange={e => setConfigAgenda({
+            ...configAgenda,
+            duracaoPadrao: Math.max(30, Number(e.target.value))
+          })}
+          className="w-full border rounded-xl p-3 mt-1"
+        />
+      </div>
+
+      <div>
+        <label className="text-xs font-bold">Horário de abertura</label>
+        <input
+          type="time"
+          value={configAgenda.horaInicio}
+          onChange={e => setConfigAgenda({
+            ...configAgenda,
+            horaInicio: e.target.value
+          })}
+          className="w-full border rounded-xl p-3 mt-1"
+        />
+      </div>
+
+      <div>
+        <label className="text-xs font-bold">Horário de encerramento</label>
+        <input
+          type="time"
+          value={configAgenda.horaFim}
+          onChange={e => setConfigAgenda({
+            ...configAgenda,
+            horaFim: e.target.value
+          })}
+          className="w-full border rounded-xl p-3 mt-1"
+        />
+      </div>
+    </div>
+
+    <div>
+      <p className="text-xs font-bold mb-3">Dias de funcionamento</p>
+
+      <div className="flex flex-wrap gap-2">
+        {[
+          { id: 0, nome: 'Dom' },
+          { id: 1, nome: 'Seg' },
+          { id: 2, nome: 'Ter' },
+          { id: 3, nome: 'Qua' },
+          { id: 4, nome: 'Qui' },
+          { id: 5, nome: 'Sex' },
+          { id: 6, nome: 'Sáb' }
+        ].map(dia => (
+          <button
+            key={dia.id}
+            type="button"
+            onClick={() => {
+              const dias = configAgenda.diasFuncionamento || []
+              setConfigAgenda({
+                ...configAgenda,
+                diasFuncionamento: dias.includes(dia.id)
+                  ? dias.filter((d: number) => d !== dia.id)
+                  : [...dias, dia.id].sort()
+              })
+            }}
+            className={`px-3 py-2 rounded-lg text-xs font-bold ${
+              (configAgenda.diasFuncionamento || []).includes(dia.id)
+                ? 'bg-turquoise text-navy'
+                : 'bg-slate-100 text-slate-500'
+            }`}
+          >
+            {dia.nome}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <p className="text-xs text-slate-500">
+      As configurações são salvas automaticamente.
+    </p>
+  </div>
+)}
 
         {/* MÓDULO 7: FINANCEIRO */}
         {activeModule === 'FINANCEIRO' && isAdmOrGerente && (
