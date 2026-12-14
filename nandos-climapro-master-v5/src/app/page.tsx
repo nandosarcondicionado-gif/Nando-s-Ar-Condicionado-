@@ -383,15 +383,45 @@ useEffect(() => {
     if (confirm('Excluir orçamento?')) setOrcamentos(orcamentos.filter(o => o.id !== orcId))
   }
 
+  
   const aprovarOrcamentoConverterOS = (orcId: string) => {
     const orc = orcamentos.find(o => o.id === orcId)
     if (!orc) return
 
-    for (const item of orc.itensOrcamento) {
-      const pEstoque = estoque.find(p => p.id === item.pecaId)
-      if (pEstoque) {
-        setEstoque(prev => prev.map(p => p.id === item.pecaId ? { ...p, quantidade: Number((p.quantidade - item.quantidade).toFixed(2)) } : p))
-      }
+    if (ordensServico.some(os => os.orcamentoId === orcId)) {
+      alert('Este orçamento já possui uma Ordem de Serviço.')
+      return
+    }
+
+    const novaOS = {
+      id: `OS-2026-0${90 + ordensServico.length}`,
+      orcamentoId: orcId,
+      cliente: orc.cliente,
+      telefone: '(14) 99168-9815',
+      endereco: 'Endereço cadastrado',
+      equipamento: orc.equipamento,
+      servico: orc.servicoDescricao,
+      valorServico: orc.maoDeObra,
+      pecasUtilizadas: orc.itensOrcamento,
+      valorTotal: orc.total,
+      status: 'Aguardando Agendamento',
+      dataAgendamento: '',
+      horaAgendamento: ''
+    }
+
+    setOrdensServico(prev => [...prev, novaOS])
+
+    setOrcamentos(prev =>
+      prev.map(o =>
+        o.id === orcId
+          ? { ...o, status: 'Aprovado & Convertido 🚀' }
+          : o
+      )
+    )
+
+    alert('Orçamento aprovado! OS criada. Agora falta agendar o serviço.')
+  }
+
     }
 
     setOrcamentos(orcamentos.map(o => o.id === orcId ? { ...o, status: 'Aprovado & Convertido 🚀' } : o))
