@@ -1140,6 +1140,41 @@ useEffect(() => {
   </div>
 )}
 
+            <div className="bg-white rounded-2xl border p-6 space-y-4">
+              <h3 className="font-bold text-navy">
+                Serviços agendados
+              </h3>
+
+              {ordensServico.map((item, idx) => (
+                <div
+                  key={idx}
+                  className="border rounded-xl p-4 bg-slate-50 flex justify-between items-center text-xs"
+                >
+                  <div>
+                    <span className="bg-turquoise/20 text-navy font-mono font-bold px-2 py-0.5 rounded">
+                      {item.dataAgendamento}
+                    </span>
+                    <h4 className="font-bold text-navy text-sm mt-1">
+                      {item.cliente}
+                    </h4>
+                    <p className="text-slate-600">{item.servico}</p>
+                  </div>
+
+                  <span className="bg-emerald-100 text-emerald-800 font-bold px-3 py-1 rounded-full">
+                    {item.status}
+                  </span>
+                </div>
+              ))}
+
+              {ordensServico.length === 0 && (
+                <p className="text-sm text-slate-500">
+                  Nenhum serviço agendado.
+                </p>
+              )}
+            </div>
+          </div>
+        )}
+
         {/* MÓDULO 7: FINANCEIRO */}
         {activeModule === 'FINANCEIRO' && isAdmOrGerente && (
           <div className="space-y-6">
