@@ -224,7 +224,11 @@ export default function MasterClimaProV10() {
   const [pecaSelecionadaId, setPecaSelecionadaId] = useState<number>(2)
   const [qtdPecaOS, setQtdPecaOS] = useState<number>(1)
   const [osParaPdf, setOsParaPdf] = useState<any | null>(null)
-
+    
+useEffect(() => {
+  localStorage.setItem('nando_config_agenda', JSON.stringify(configAgenda))
+}, [configAgenda])
+    
   // Assistente Técnico IA
   const [buscaErro, setBuscaErro] = useState('')
   const baseConhecimentoGeral = [
