@@ -222,6 +222,7 @@ export default function MasterClimaProV10() {
   const [orcEditando, setOrcEditando] = useState<any | null>(null)
 
   const [osEditandoPecas, setOsEditandoPecas] = useState<any | null>(null)
+  const [osEditando, setOsEditando] = useState<any | null>(null)
   const [pecaSelecionadaId, setPecaSelecionadaId] = useState<number>(2)
   const [qtdPecaOS, setQtdPecaOS] = useState<number>(1)
   const [osParaPdf, setOsParaPdf] = useState<any | null>(null)
@@ -543,7 +544,30 @@ const agendarOS = (osId: string) => {
     alert('Orçamento aprovado! OS criada. Agora falta agendar o serviço.')
   }
 
-  // OS
+    // OS
+  const salvarEdicaoOS = (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!osEditando) return
+
+    const pecas = osEditando.pecasUtilizadas || []
+    const totalPecas = pecas.reduce(
+      (acc: number, item: any) => acc + Number(item.total || 0),
+      0
+    )
+
+    const osAtualizada = {
+      ...osEditando,
+      valorServico: Number(osEditando.valorServico) || 0,
+      valorTotal: (Number(osEditando.valorServico) || 0) + totalPecas
+    }
+
+    setOrdensServico(prev =>
+      prev.map(os => os.id === osAtualizada.id ? osAtualizada : os)
+    )
+
+    setOsEditando(null)
+    alert('Ordem de Serviço atualizada com sucesso!')
+  }
   const adicionarPecaNaOS = (osId: string) => {
     const pecaObj = estoque.find(p => p.id === Number(pecaSelecionadaId))
     if (!pecaObj) return
