@@ -333,8 +333,66 @@ const obterHorariosDisponiveis = (data: string, osId: string) => {
     }
   }
 
-  return horarios
+    return horarios
 }
+
+// CONFIRMAR AGENDAMENTO DA OS
+const agendarOS = (osId: string) => {
+  const escolha = agendaEdicao[osId]
+
+  if (!escolha?.data || !escolha?.hora) {
+    alert('Escolha a data e o horário.')
+    return
+  }
+
+  const horariosLivres = obterHorariosDisponiveis(escolha.data, osId)
+
+  if (!horariosLivres.includes(escolha.hora)) {
+    alert('Este horário não está mais disponível. Escolha outro.')
+    return
+  }
+
+  const diaSemana = new Date(`${escolha.data}T12:00:00`).getDay()
+
+  if (!(configAgenda.diasFuncionamento || []).includes(diaSemana)) {
+    alert('A empresa não funciona neste dia.')
+    return
+  }
+
+  const totalNoDia = ordensServico.filter(os =>
+    os.id !== osId &&
+    os.dataAgendamento === escolha.data &&
+    !String(os.status).includes('Cancelado') &&
+    !String(os.status).includes('Concluído')
+  ).length
+
+  if (totalNoDia >= configAgenda.limitePorDia) {
+    alert('Limite diário atingido! Escolha outra data.')
+    return
+  }
+
+  setOrdensServico(prev =>
+    prev.map(os =>
+      os.id === osId
+        ? {
+            ...os,
+            dataAgendamento: escolha.data,
+            horaAgendamento: escolha.hora,
+            status: 'Agendada'
+          }
+        : os
+    )
+  )
+
+  setAgendaEdicao(prev => ({
+    ...prev,
+    [osId]: { data: '', hora: '' }
+  }))
+
+  alert('Agendamento confirmado com sucesso!')
+}
+
+  // Clientes
   // Clientes
   const salvarCliente = (e: React.FormEvent) => {
     e.preventDefault()
