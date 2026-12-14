@@ -154,32 +154,29 @@ export default function MasterClimaProV10() {
         dataAgendamento: '2026-11-12'
       }
     ]
+
+  // Configurações da agenda inteligente
+  const [configAgenda, setConfigAgenda] = useState<any>(() => {
+    if (typeof window !== 'undefined') {
+      const salvo = localStorage.getItem('nando_config_agenda')
+      if (salvo) return JSON.parse(salvo)
+    }
+
+    return {
+      limitePorDia: 3,
+      horaInicio: '08:00',
+      horaFim: '18:00',
+      duracaoPadrao: 120,
+      diasFuncionamento: [1, 2, 3, 4, 5, 6],
+      duracaoPorServico: {
+        'Instalação': 180,
+        'Manutenção': 120,
+        'Higienização': 90,
+        'Visita técnica': 60
+      }
+    }
   })
 
-  // Salvar automaticamente no LocalStorage sempre que houver alteração
-  useEffect(() => {
-    localStorage.setItem('nando_equipe', JSON.stringify(equipe))
-  }, [equipe])
-
-  useEffect(() => {
-    localStorage.setItem('nando_estoque', JSON.stringify(estoque))
-  }, [estoque])
-
-  useEffect(() => {
-    localStorage.setItem('nando_clientes', JSON.stringify(clientes))
-  }, [clientes])
-
-  useEffect(() => {
-    localStorage.setItem('nando_mensalidades', JSON.stringify(mensalidades))
-  }, [mensalidades])
-
-  useEffect(() => {
-    localStorage.setItem('nando_orcamentos', JSON.stringify(orcamentos))
-  }, [orcamentos])
-
-  useEffect(() => {
-    localStorage.setItem('nando_os', JSON.stringify(ordensServico))
-  }, [ordensServico])
 
   // Estados de formulários e modais
   const [novoNomeFunc, setNovoNomeFunc] = useState('')
