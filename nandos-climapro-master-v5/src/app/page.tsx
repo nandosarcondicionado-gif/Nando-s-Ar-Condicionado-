@@ -152,8 +152,9 @@ export default function MasterClimaProV10() {
         valorTotal: 275.50,
         status: 'Em Andamento',
         dataAgendamento: '2026-11-12'
-      }
+         }
     ]
+  })
 
   // Configurações da agenda inteligente
   const [configAgenda, setConfigAgenda] = useState<any>(() => {
