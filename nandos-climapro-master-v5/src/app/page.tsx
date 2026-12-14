@@ -225,6 +225,7 @@ export default function MasterClimaProV10() {
   const [pecaSelecionadaId, setPecaSelecionadaId] = useState<number>(2)
   const [qtdPecaOS, setQtdPecaOS] = useState<number>(1)
   const [osParaPdf, setOsParaPdf] = useState<any | null>(null)
+  const [agendaEdicao, setAgendaEdicao] = useState<Record<string, { data: string; hora: string }>>({})
     
 useEffect(() => {
   localStorage.setItem('nando_config_agenda', JSON.stringify(configAgenda))
@@ -271,7 +272,69 @@ useEffect(() => {
       }
     }
   }
+// AGENDA INTELIGENTE: duração de cada serviço
+const obterDuracaoOS = (servico: string) => {
+  const nome = (servico || '').toLowerCase()
 
+  if (nome.includes('instalação')) return configAgenda.duracaoPorServico?.['Instalação'] || 180
+  if (nome.includes('manutenção')) return configAgenda.duracaoPorServico?.['Manutenção'] || 120
+  if (nome.includes('higienização')) return configAgenda.duracaoPorServico?.['Higienização'] || 90
+  if (nome.includes('visita')) return configAgenda.duracaoPorServico?.['Visita técnica'] || 60
+
+  return configAgenda.duracaoPadrao || 120
+}
+
+// Gerar horários livres sem conflito
+const obterHorariosDisponiveis = (data: string, osId: string) => {
+  if (!data) return []
+
+  const diaSemana = new Date(`${data}T12:00:00`).getDay()
+
+  if (!(configAgenda.diasFuncionamento || []).includes(diaSemana)) {
+    return []
+  }
+
+  const agendadas = ordensServico.filter(os =>
+    os.id !== osId &&
+    os.dataAgendamento === data &&
+    !String(os.status).includes('Cancelado') &&
+    !String(os.status).includes('Concluído')
+  )
+
+  if (agendadas.length >= configAgenda.limitePorDia) return []
+
+  const paraMinutos = (hora: string) => {
+    const [h, m] = hora.split(':').map(Number)
+    return h * 60 + m
+  }
+
+  const inicio = paraMinutos(configAgenda.horaInicio)
+  const fim = paraMinutos(configAgenda.horaFim)
+  const duracao = obterDuracaoOS(
+    ordensServico.find(os => os.id === osId)?.servico || ''
+  )
+
+  const horarios: string[] = []
+
+  for (let minuto = inicio; minuto + duracao <= fim; minuto += 30) {
+    const conflito = agendadas.some(os => {
+      if (!os.horaAgendamento) return false
+
+      const inicioExistente = paraMinutos(os.horaAgendamento)
+      const fimExistente = inicioExistente + obterDuracaoOS(os.servico)
+
+      return minuto < fimExistente && minuto + duracao > inicioExistente
+    })
+
+    if (!conflito) {
+      const horas = String(Math.floor(minuto / 60)).padStart(2, '0')
+      const minutos = String(minuto % 60).padStart(2, '0')
+      horarios.push(`${horas}:${minutos}`)
+    }
+  }
+
+  return horarios
+}
   // Clientes
   const salvarCliente = (e: React.FormEvent) => {
     e.preventDefault()
