@@ -549,25 +549,50 @@ const agendarOS = (osId: string) => {
 
     // OS
   
-  const salvarEdicaoOS = (e: React.FormEvent) => {
-    e.preventDefault()
-    if (!osEditando) return
+  
+const salvarEdicaoOS = (e: React.FormEvent) => {
+  e.preventDefault()
+  if (!osEditando) return
 
-    const servicos = (osEditando.servicos || []).map((s: any) => ({
-      descricao: s.descricao || '',
-      valor: Number(s.valor) || 0
-    }))
+  const servicos = (osEditando.servicos || []).map((s: any) => ({
+    descricao: s.descricao || '',
+    valor: Number(s.valor) || 0
+  }))
 
-    const valorServico = servicos.reduce(
-      (total: number, s: any) => total + s.valor,
-      0
-    )
+  const valorServico = servicos.reduce(
+    (total: number, s: any) => total + s.valor, 0
+  )
 
-    const pecas = osEditando.pecasUtilizadas || []
-    const totalPecas = pecas.reduce(
-      (acc: number, item: any) => acc + Number(item.total || 0),
-      0
-    )
+  const pecas = osEditando.pecasUtilizadas || []
+  const totalPecas = pecas.reduce(
+    (acc: number, item: any) => acc + Number(item.total || 0), 0
+  )
+
+  const subtotal = valorServico + totalPecas
+  const descontoPercentual = Math.min(
+    100,
+    Math.max(0, Number(osEditando.descontoPercentual) || 0)
+  )
+  const valorDesconto = subtotal * descontoPercentual / 100
+
+  const osAtualizada = {
+    ...osEditando,
+    servicos,
+    servico: servicos.map((s: any) => s.descricao).join(', '),
+    valorServico,
+    descontoPercentual,
+    valorDesconto,
+    valorTotal: Math.max(0, subtotal - valorDesconto)
+  }
+
+  setOrdensServico(prev =>
+    prev.map(os => os.id === osAtualizada.id ? osAtualizada : os)
+  )
+
+  setOsEditando(null)
+  alert('Ordem de Serviço atualizada com sucesso!')
+}
+
 
     const osAtualizada = {
       ...osEditando,
@@ -613,7 +638,16 @@ const agendarOS = (osId: string) => {
         }
 
         const totalPecas = novasPecas.reduce((acc: number, item: any) => acc + item.total, 0)
-        const osAtualizada = { ...os, pecasUtilizadas: novasPecas, valorTotal: os.valorServico + totalPecas }
+        const subtotal = Number(os.valorServico || 0) + totalPecas
+const desconto = Number(os.descontoPercentual || 0)
+const valorDesconto = subtotal * desconto / 100
+
+const osAtualizada = {
+  ...os,
+  pecasUtilizadas: novasPecas,
+  valorDesconto,
+  valorTotal: subtotal - valorDesconto
+}
         if (osEditandoPecas && osEditandoPecas.id === osId) setOsEditandoPecas(osAtualizada)
         return osAtualizada
       }
@@ -1057,6 +1091,42 @@ const agendarOS = (osId: string) => {
 </div>
 
                         <div>
+                          
+<div className="border border-emerald-200 bg-emerald-50 rounded-xl p-3 space-y-2">
+  <label className="block text-sm font-bold text-emerald-900">
+    Desconto para o cliente (%)
+  </label>
+
+  <input
+    type="number"
+    min="0"
+    max="100"
+    step="0.01"
+    value={osEditando.descontoPercentual ?? 0}
+    onChange={e => setOsEditando({
+      ...osEditando,
+      descontoPercentual: Number(e.target.value)
+    })}
+    className="w-full p-3 border rounded-xl bg-white"
+  />
+
+  <div className="flex justify-between text-sm">
+    <span>Valor economizado:</span>
+    <strong>
+      R$ {(
+        (
+          (osEditando.servicos || []).reduce(
+            (t: number, s: any) => t + Number(s.valor || 0), 0
+          ) +
+          (osEditando.pecasUtilizadas || []).reduce(
+            (t: number, p: any) => t + Number(p.total || 0), 0
+          )
+        ) * (Number(osEditando.descontoPercentual) || 0) / 100
+      ).toFixed(2)}
+    </strong>
+  </div>
+</div>
+
   <label className="block text-xs font-bold mb-1">
     Observações
   </label>
@@ -1082,7 +1152,7 @@ const agendarOS = (osId: string) => {
                                         {isAdmOrGerente && (
                       <button
                         onClick={() => setOsEditando({
-  ...os,
+  ...os,descontoPercentual: Number(os.descontoPercentual) || 0,
   servicos: os.servicos?.length
     ? os.servicos
     : [{
