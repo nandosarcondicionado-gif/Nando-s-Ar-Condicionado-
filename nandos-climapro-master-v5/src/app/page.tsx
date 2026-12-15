@@ -1082,9 +1082,7 @@ const osAtualizada = {
   </div>
 </div>
 
-                        <div>
-                          
-<div className="border border-emerald-200 bg-emerald-50 rounded-xl p-3 space-y-2">
+ <div className="border border-emerald-200 bg-emerald-50 rounded-xl p-3 space-y-2">
   <label className="block text-sm font-bold text-emerald-900">
     Desconto para o cliente (%)
   </label>
@@ -1117,7 +1115,9 @@ const osAtualizada = {
       ).toFixed(2)}
     </strong>
   </div>
+</div>
 
+<div>
   <label className="block text-xs font-bold mb-1">
     Observações
   </label>
@@ -1128,7 +1128,6 @@ const osAtualizada = {
     rows={2}
   />
 </div>
-
                       <div className="flex gap-2">
                         <button type="submit" className="flex-1 bg-emerald-600 text-white font-bold py-3 rounded-xl">
                           Salvar alterações
