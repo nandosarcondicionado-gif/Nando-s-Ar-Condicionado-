@@ -1788,37 +1788,99 @@ const osAtualizada = {
               <p><strong>Serviço:</strong> {osParaPdf.servico}</p>
             </div>
 
-            <div className="space-y-2 text-xs">
-              <h3 className="font-extrabold text-navy border-b pb-1">Discriminação</h3>
-              <table className="w-full text-left border-collapse">
-                <thead>
-                  <tr className="bg-slate-100 text-slate-700 border-b">
-                    <th className="p-2">Item</th>
-                    <th className="p-2 text-center">Qtd / Medida</th>
-                    <th className="p-2 text-right">Total</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y text-slate-700">
-                  <tr>
-                    <td className="p-2 font-semibold">Mão de Obra</td>
-                    <td className="p-2 text-center">1 un</td>
-                    <td className="p-2 text-right font-bold text-navy">R$ {osParaPdf.valorServico.toFixed(2)}</td>
-                  </tr>
-                  {osParaPdf.pecasUtilizadas && osParaPdf.pecasUtilizadas.map((p: any, idx: number) => (
-                    <tr key={idx}>
-                      <td className="p-2">{p.nome}</td>
-                      <td className="p-2 text-center">{p.quantidade} {p.unidade}</td>
-                      <td className="p-2 text-right font-bold text-navy">R$ {p.total.toFixed(2)}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+            
+<div className="space-y-2 text-xs">
+  <h3 className="font-extrabold text-navy border-b pb-1">
+    Discriminação dos serviços e materiais
+  </h3>
 
-              <div className="bg-slate-100 p-4 rounded-xl flex justify-between items-center text-sm font-black text-navy border">
-                <span>VALOR TOTAL:</span>
-                <span className="text-lg text-emerald-600">R$ {osParaPdf.valorTotal.toFixed(2)}</span>
-              </div>
-            </div>
+  <table className="w-full text-left border-collapse">
+    <thead>
+      <tr className="bg-slate-100 text-slate-700 border-b">
+        <th className="p-2">Item</th>
+        <th className="p-2 text-center">Qtd / Medida</th>
+        <th className="p-2 text-right">Total</th>
+      </tr>
+    </thead>
+
+    <tbody className="divide-y text-slate-700">
+      {osParaPdf.servicos?.length ? (
+        osParaPdf.servicos.map((s: any, idx: number) => (
+          <tr key={idx}>
+            <td className="p-2 font-semibold">{s.descricao}</td>
+            <td className="p-2 text-center">1 serviço</td>
+            <td className="p-2 text-right font-bold">
+              R$ {Number(s.valor || 0).toFixed(2)}
+            </td>
+          </tr>
+        ))
+      ) : (
+        <tr>
+          <td className="p-2 font-semibold">
+            {osParaPdf.servico || 'Mão de obra'}
+          </td>
+          <td className="p-2 text-center">1 serviço</td>
+          <td className="p-2 text-right font-bold">
+            R$ {Number(osParaPdf.valorServico || 0).toFixed(2)}
+          </td>
+        </tr>
+      )}
+
+      {osParaPdf.pecasUtilizadas?.map((p: any, idx: number) => (
+        <tr key={`peca-${idx}`}>
+          <td className="p-2">{p.nome}</td>
+          <td className="p-2 text-center">
+            {p.quantidade} {p.unidade}
+          </td>
+          <td className="p-2 text-right font-bold">
+            R$ {Number(p.total || 0).toFixed(2)}
+          </td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+
+  <div className="border rounded-xl p-3 space-y-2">
+    <div className="flex justify-between">
+      <span>Subtotal:</span>
+      <strong>
+        R$ {(
+          Number(osParaPdf.valorServico || 0) +
+          (osParaPdf.pecasUtilizadas || []).reduce(
+            (total: number, p: any) => total + Number(p.total || 0), 0
+          )
+        ).toFixed(2)}
+      </strong>
+    </div>
+
+    <div className="flex justify-between text-emerald-700">
+      <span>
+        Desconto ({Number(osParaPdf.descontoPercentual || 0).toFixed(2)}%):
+      </span>
+      <strong>
+        - R$ {Number(
+          osParaPdf.valorDesconto ??
+          (
+            (
+              Number(osParaPdf.valorServico || 0) +
+              (osParaPdf.pecasUtilizadas || []).reduce(
+                (total: number, p: any) => total + Number(p.total || 0), 0
+              )
+            ) * Number(osParaPdf.descontoPercentual || 0) / 100
+          )
+        ).toFixed(2)}
+      </strong>
+    </div>
+
+    <div className="bg-slate-100 p-3 rounded-lg flex justify-between items-center text-sm font-black text-navy">
+      <span>VALOR TOTAL:</span>
+      <span className="text-lg text-emerald-600">
+        R$ {Number(osParaPdf.valorTotal || 0).toFixed(2)}
+      </span>
+    </div>
+  </div>
+</div>
+
 
             <div className="border-t pt-4 flex justify-between items-center print:hidden">
               <button onClick={() => setOsParaPdf(null)} className="bg-slate-200 font-bold px-4 py-2.5 rounded-xl text-xs cursor-pointer">Fechar</button>
