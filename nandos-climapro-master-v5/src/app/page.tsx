@@ -1078,9 +1078,15 @@ const agendarOS = (osId: string) => {
                                         {isAdmOrGerente && (
                       <button
                         onClick={() => setOsEditando({
-                          ...os,
-                          pecasUtilizadas: os.pecasUtilizadas || []
-                        })}
+  ...os,
+  servicos: os.servicos?.length
+    ? os.servicos
+    : [{
+        descricao: os.servico || '',
+        valor: Number(os.valorServico) || 0
+      }],
+  pecasUtilizadas: os.pecasUtilizadas || []
+})}
                         className="bg-amber-100 text-amber-800 font-bold py-2.5 px-3 rounded-xl text-xs"
                       >
                         ✏️ Editar OS
