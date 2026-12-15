@@ -1880,9 +1880,9 @@ const osAtualizada = {
       </span>
     </div>
   </div>
+
 <div className="border rounded-xl p-3 space-y-2 text-xs">
   <h3 className="font-extrabold text-navy border-b pb-1">
-    </div>
     Observações do atendimento
   </h3>
   <p className="min-h-8 whitespace-pre-wrap">
@@ -1903,8 +1903,18 @@ const osAtualizada = {
   Agradecemos pela preferência!
   <br />
   Qualidade e confiança em todos os detalhes.
-  <div className="border-t pt-4 flex justify-between items-center print:hidden">
 </p>
+
+<div className="border-t pt-4 flex justify-between items-center print:hidden">
+  <button onClick={() => setOsParaPdf(null)} className="bg-slate-200 font-bold px-4 py-2.5 rounded-xl text-xs cursor-pointer">
+    Fechar
+  </button>
+  <button onClick={() => window.print()} className="bg-turquoise text-navy font-black px-6 py-2.5 rounded-xl text-xs flex items-center space-x-2 shadow-lg cursor-pointer">
+    <Printer className="w-4 h-4" />
+    <span>Imprimir / Salvar como PDF</span>
+  </button>
+</div>
+
               <button onClick={() => setOsParaPdf(null)} className="bg-slate-200 font-bold px-4 py-2.5 rounded-xl text-xs cursor-pointer">Fechar</button>
               <button onClick={() => window.print()} className="bg-turquoise text-navy font-black px-6 py-2.5 rounded-xl text-xs flex items-center space-x-2 shadow-lg cursor-pointer">
                 <Printer className="w-4 h-4" />
