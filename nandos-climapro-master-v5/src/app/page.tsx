@@ -1783,10 +1783,11 @@ const osAtualizada = {
             </div>
 
             <div className="space-y-2 text-xs">
-              <h3 className="font-extrabold text-navy border-b pb-1">Serviço</h3>
-              <p><strong>Equipamento:</strong> {osParaPdf.equipamento}</p>
-              <p><strong>Serviço:</strong> {osParaPdf.servico}</p>
-            </div>
+  <h3 className="font-extrabold text-navy border-b pb-1">
+    Equipamento atendido
+  </h3>
+  <p><strong>Equipamento:</strong> {osParaPdf.equipamento}</p>
+</div>
 
             
 <div className="space-y-2 text-xs">
