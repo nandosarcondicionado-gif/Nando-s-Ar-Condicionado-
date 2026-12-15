@@ -593,23 +593,6 @@ const salvarEdicaoOS = (e: React.FormEvent) => {
   alert('Ordem de Serviço atualizada com sucesso!')
 }
 
-
-    const osAtualizada = {
-      ...osEditando,
-      servicos,
-      servico: servicos.map((s: any) => s.descricao).join(', '),
-      valorServico,
-      valorTotal: valorServico + totalPecas
-    }
-
-    setOrdensServico(prev =>
-      prev.map(os => os.id === osAtualizada.id ? osAtualizada : os)
-    )
-
-    setOsEditando(null)
-    alert('Ordem de Serviço atualizada com sucesso!')
-  }
-
   const adicionarPecaNaOS = (osId: string) => {
     const pecaObj = estoque.find(p => p.id === Number(pecaSelecionadaId))
     if (!pecaObj) return
@@ -665,7 +648,16 @@ const osAtualizada = {
         }
         const novasPecas = os.pecasUtilizadas.filter((p: any) => p.pecaId !== pecaId)
         const totalPecas = novasPecas.reduce((acc: number, item: any) => acc + item.total, 0)
-        const osAtualizada = { ...os, pecasUtilizadas: novasPecas, valorTotal: os.valorServico + totalPecas }
+        const subtotal = Number(os.valorServico || 0) + totalPecas
+const desconto = Number(os.descontoPercentual || 0)
+const valorDesconto = subtotal * desconto / 100
+
+const osAtualizada = {
+  ...os,
+  pecasUtilizadas: novasPecas,
+  valorDesconto,
+  valorTotal: subtotal - valorDesconto
+}
         if (osEditandoPecas && osEditandoPecas.id === osId) setOsEditandoPecas(osAtualizada)
         return osAtualizada
       }
@@ -1125,7 +1117,6 @@ const osAtualizada = {
       ).toFixed(2)}
     </strong>
   </div>
-</div>
 
   <label className="block text-xs font-bold mb-1">
     Observações
