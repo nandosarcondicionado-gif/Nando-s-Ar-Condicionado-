@@ -1056,13 +1056,17 @@ const agendarOS = (osId: string) => {
   </div>
 </div>
 
-                        <textarea
-                          value={osEditando.observacoes || ''}
-                          onChange={e => setOsEditando({ ...osEditando, observacoes: e.target.value })}
-                          className="w-full p-3 border rounded-xl bg-white"
-                          rows={2}
-                        />
-                      </div>
+                        <div>
+  <label className="block text-xs font-bold mb-1">
+    Observações
+  </label>
+  <textarea
+    value={osEditando.observacoes || ''}
+    onChange={e => setOsEditando({ ...osEditando, observacoes: e.target.value })}
+    className="w-full p-3 border rounded-xl bg-white"
+    rows={2}
+  />
+</div>
 
                       <div className="flex gap-2">
                         <button type="submit" className="flex-1 bg-emerald-600 text-white font-bold py-3 rounded-xl">
