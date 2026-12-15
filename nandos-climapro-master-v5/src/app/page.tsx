@@ -981,30 +981,81 @@ const agendarOS = (osId: string) => {
                         />
                       </div>
 
-                      <div>
-                        <label className="block text-xs font-bold mb-1">Serviços (descreva todos os serviços desta OS)</label>
-                        <textarea
-                          value={osEditando.servico || ''}
-                          onChange={e => setOsEditando({ ...osEditando, servico: e.target.value })}
-                          className="w-full p-3 border rounded-xl bg-white"
-                          rows={3}
-                        />
-                      </div>
+                      
+<div className="space-y-3 border rounded-xl p-3 bg-white">
+  <div className="flex justify-between items-center">
+    <label className="font-bold text-sm">Serviços da OS</label>
+    <button
+      type="button"
+      onClick={() => setOsEditando({
+        ...osEditando,
+        servicos: [
+          ...(osEditando.servicos || []),
+          { descricao: '', valor: 0 }
+        ]
+      })}
+      className="bg-turquoise text-navy font-bold px-3 py-2 rounded-lg text-xs"
+    >
+      + Adicionar serviço
+    </button>
+  </div>
 
-                      <div>
-                        <label className="block text-xs font-bold mb-1">Valor total da mão de obra (R$)</label>
-                        <input
-                          type="number"
-                          min="0"
-                          step="0.01"
-                          value={osEditando.valorServico ?? 0}
-                          onChange={e => setOsEditando({ ...osEditando, valorServico: Number(e.target.value) })}
-                          className="w-full p-3 border rounded-xl bg-white"
-                        />
-                      </div>
+  {(osEditando.servicos || []).map((servico: any, index: number) => (
+    <div key={index} className="border rounded-lg p-3 space-y-2">
+      <label className="text-xs font-bold">
+        Serviço {index + 1}
+      </label>
 
-                      <div>
-                        <label className="block text-xs font-bold mb-1">Observações</label>
+      <input
+        value={servico.descricao}
+        onChange={e => setOsEditando({
+          ...osEditando,
+          servicos: osEditando.servicos.map((s: any, i: number) =>
+            i === index ? { ...s, descricao: e.target.value } : s
+          )
+        })}
+        placeholder="Ex: Higienização, instalação..."
+        className="w-full p-3 border rounded-xl"
+      />
+
+      <label className="text-xs font-bold">Valor (R$)</label>
+      <input
+        type="number"
+        min="0"
+        step="0.01"
+        value={servico.valor}
+        onChange={e => setOsEditando({
+          ...osEditando,
+          servicos: osEditando.servicos.map((s: any, i: number) =>
+            i === index ? { ...s, valor: Number(e.target.value) } : s
+          )
+        })}
+        className="w-full p-3 border rounded-xl"
+      />
+
+      <button
+        type="button"
+        onClick={() => setOsEditando({
+          ...osEditando,
+          servicos: osEditando.servicos.filter((_: any, i: number) => i !== index)
+        })}
+        className="text-rose-600 font-bold text-xs"
+      >
+        Remover serviço
+      </button>
+    </div>
+  ))}
+
+  <div className="bg-slate-100 rounded-lg p-3 flex justify-between">
+    <strong>Total dos serviços:</strong>
+    <strong>
+      R$ {(osEditando.servicos || []).reduce(
+        (total: number, s: any) => total + Number(s.valor || 0), 0
+      ).toFixed(2)}
+    </strong>
+  </div>
+</div>
+
                         <textarea
                           value={osEditando.observacoes || ''}
                           onChange={e => setOsEditando({ ...osEditando, observacoes: e.target.value })}
