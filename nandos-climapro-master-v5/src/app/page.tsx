@@ -227,6 +227,9 @@ export default function MasterClimaProV10() {
   const [qtdPecaOS, setQtdPecaOS] = useState<number>(1)
   const [osParaPdf, setOsParaPdf] = useState<any | null>(null)
   const [agendaEdicao, setAgendaEdicao] = useState<Record<string, { data: string; hora: string }>>({})
+  
+const [osCarregada, setOsCarregada] = useState(false)
+  
     
 useEffect(() => {
   localStorage.setItem('nando_config_agenda', JSON.stringify(configAgenda))
@@ -236,10 +239,24 @@ useEffect(() => {
   localStorage.setItem('nando_clientes', JSON.stringify(clientes))
 }, [clientes])
 
-    useEffect(() => {
+    
+useEffect(() => {
+  try {
+    const salvo = localStorage.getItem('nando_os')
+    if (salvo) {
+      setOrdensServico(JSON.parse(salvo))
+    }
+  } catch (erro) {
+    console.error('Erro ao carregar as OS:', erro)
+  }
+  setOsCarregada(true)
+}, [])
+
+useEffect(() => {
+  if (!osCarregada) return
   localStorage.setItem('nando_os', JSON.stringify(ordensServico))
-}, [ordensServico])
-  
+}, [ordensServico, osCarregada])
+
   // Assistente Técnico IA
   const [buscaErro, setBuscaErro] = useState('')
   const baseConhecimentoGeral = [
