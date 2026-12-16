@@ -239,7 +239,10 @@ useEffect(() => {
   localStorage.setItem('nando_clientes', JSON.stringify(clientes))
 }, [clientes])
 
-    
+    useEffect(() => {
+  localStorage.setItem('nando_orcamentos', JSON.stringify(orcamentos))
+}, [orcamentos])
+  
 useEffect(() => {
   try {
     const salvo = localStorage.getItem('nando_os')
